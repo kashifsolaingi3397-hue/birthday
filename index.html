@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="theme-color" content="#fff8fb">
+		<meta name="description" content="A birthday surprise made with endless love for Ayesha, from Muhammad.">
+		<title>Ayesha's Magical Birthday</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+		<link rel="stylesheet" href="css/style.css">
+		<script src="js/script.js" defer></script>
+	</head>
+	<body>
+		<div class="ambient-glow" aria-hidden="true">
+			 
+		</div>
+		<div id="effects-layer" class="effects-layer" aria-hidden="true"></div>
+
+		<section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
+			<div class="welcome-sky" aria-hidden="true">
+				<span class="welcome-heart heart-one"><i class="fa-solid fa-heart"></i></span>
+				<span class="welcome-heart heart-two"><i class="fa-regular fa-heart"></i></span>
+				<span class="welcome-heart heart-three"><i class="fa-solid fa-heart"></i></span>
+				<span class="welcome-butterfly butterfly-one"><i class="fa-solid fa-butterfly"></i></span>
+				<span class="welcome-butterfly butterfly-two"><i class="fa-solid fa-butterfly"></i></span>
+			</div>
+			<div class="welcome-content">
+				<p class="eyebrow"><span class="eyebrow-star"><i class="fa-solid fa-star"></i></span> A little love, just for you <span class="eyebrow-star"><i class="fa-solid fa-sparkles"></i></span></p>
+				<h1 id="welcome-title">Welcome to<br><em>Ayesha's Magical World</em></h1>
+				<p class="welcome-copy">Someone special has prepared a little surprise for you...</p>
+				<button class="button button-primary enter-button" id="enter-button" type="button">
+					Enter Your Surprise <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+				</button>
+				<p class="welcome-signoff">Made with love by Muhammad</p>
+			</div>
+			<div class="welcome-bottom" aria-hidden="true"><i class="fa-solid fa-fan"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-heart"></i><i class="fa-solid fa-sparkles"></i><i class="fa-solid fa-fan"></i></div>
+		</section>
+
+		<main id="main-content" class="site-content" inert aria-hidden="true">
+			<header class="topbar">
+				 
+			</header>
+
+			<section class="hero story-step" id="home" aria-labelledby="hero-title">
+				<div class="hero-sky" aria-hidden="true">
+					<span class="hero-star star-a"><i class="fa-solid fa-star"></i></span><span class="hero-star star-b"><i class="fa-solid fa-sparkles"></i></span><span class="hero-star star-c"><i class="fa-regular fa-star"></i></span>
+					<span class="hero-butterfly butterfly-a"><i class="fa-solid fa-butterfly"></i></span><span class="hero-butterfly butterfly-b"><i class="fa-solid fa-butterfly"></i></span>
+					<span class="hero-heart heart-a"><i class="fa-regular fa-heart"></i></span><span class="hero-heart heart-b"><i class="fa-solid fa-heart"></i></span>
+					<span class="garden-flower flower-a"><i class="fa-solid fa-fan"></i></span><span class="garden-flower flower-b"><i class="fa-solid fa-flower"></i></span><span class="garden-flower flower-c"><i class="fa-solid fa-spa"></i></span>
+				</div>
+				<div class="hero-copy reveal">
+					<p class="eyebrow"><span class="eyebrow-star"><i class="fa-solid fa-star"></i></span> December 1, 2026 <span class="eyebrow-star"><i class="fa-solid fa-sparkles"></i></span></p>
+					<h1 id="hero-title">Happy Birthday,<br><em>My Beautiful Princess</em><br>Ayesha!</h1>
+					<p class="hero-message">Today is all about you, my love.<br>You make my world more beautiful.</p>
+					<div class="hero-signature"><span class="signature-line"></span> With endless love, Muhammad <i class="fa-solid fa-heart" aria-hidden="true"></i></div>
+					<a class="text-link step-button" href="#countdown" data-next="countdown">Your day begins here <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+				</div>
+				<div class="hero-hill hill-back" aria-hidden="true"></div>
+				<div class="hero-hill hill-front" aria-hidden="true"></div>
+				<div class="hero-bottom-label" aria-hidden="true">A little world made for you</div>
+			</section>
+
+			<section class="countdown-section section-pad story-step" id="countdown" aria-labelledby="countdown-title" hidden>
+				<div class="section-heading reveal">
+					<p class="eyebrow">A moment worth celebrating</p>
+					<h2 id="countdown-title">The magic is <em>all yours</em></h2>
+					<p class="section-intro" id="countdown-message">Counting down to the loveliest day of the year.</p>
+				</div>
+				<div class="countdown" aria-label="Countdown to Ayesha's birthday">
+					<div class="countdown-item"><span class="count-number" id="days">00</span><span class="count-label">Days</span></div>
+					<span class="count-divider" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></span>
+					<div class="countdown-item"><span class="count-number" id="hours">00</span><span class="count-label">Hours</span></div>
+					<span class="count-divider" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></span>
+					<div class="countdown-item"><span class="count-number" id="minutes">00</span><span class="count-label">Minutes</span></div>
+					<span class="count-divider" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></span>
+					<div class="countdown-item"><span class="count-number" id="seconds">00</span><span class="count-label">Seconds</span></div>
+				</div>
+				<p class="timezone-note">Your local time, wherever you are <i class="fa-regular fa-heart" aria-hidden="true"></i></p>
+				<button class="button button-outline section-next-button step-button" type="button" data-next="gift">Open the Birthday Gift <i class="fa-solid fa-gift" aria-hidden="true"></i></button>
+			</section>
+
+			<section class="gift-section section-pad story-step" id="gift" aria-labelledby="gift-title" hidden>
+				<div class="gift-layout reveal">
+					<div class="gift-art">
+						<div class="gift-sparkle sparkle-left" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></div><div class="gift-sparkle sparkle-right" aria-hidden="true"><i class="fa-solid fa-star"></i></div>
+						<div class="gift-box" id="gift-box" aria-hidden="true">
+							<div class="gift-lid"><span class="gift-bow"></span></div>
+							<div class="gift-box-body"><span class="gift-ribbon"></span><span class="gift-heart"><i class="fa-solid fa-heart"></i></span></div>
+						</div>
+						<div class="gift-shadow" aria-hidden="true"></div>
+						<div class="gift-message" id="gift-message" hidden aria-live="polite">
+							<span class="message-sparkle" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+							<p>My greatest gift is getting to love you, Ayesha. May this year bring you every beautiful thing your heart has been wishing for.</p>
+							<span class="message-signature">All my love, always <i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+						</div>
+					</div>
+					<div class="gift-copy">
+						<p class="eyebrow">A present from my heart</p>
+						<h2 id="gift-title">A little box<br>full of <em>love</em></h2>
+						<p class="section-intro">There's something special inside, chosen just for the person who makes every day brighter.</p>
+						<button class="button button-outline" id="gift-button" type="button" aria-expanded="false" aria-controls="gift-message">Open Your Special Gift <i class="fa-solid fa-gift" aria-hidden="true"></i></button>
+						<button class="button button-primary section-next-button step-button" type="button" data-next="love-letter">Read the Love Letter <i class="fa-solid fa-envelope-open" aria-hidden="true"></i></button>
+					</div>
+				</div>
+			</section>
+
+			<section class="letter-section section-pad story-step" id="love-letter" aria-labelledby="letter-title" hidden>
+				<div class="section-heading reveal">
+					<p class="eyebrow">Words from my heart</p>
+					<h2 id="letter-title">A letter for <em>my love</em></h2>
+					<p class="section-intro">Some things are too precious not to write down.</p>
+				</div>
+				<div class="letter-stage reveal">
+					<div class="envelope" id="envelope">
+						<div class="envelope-back" aria-hidden="true"></div>
+						<article class="letter-content" id="letter-content" hidden aria-live="polite">
+							<span class="letter-ornament" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
+							<p class="letter-greeting">My dearest Ayesha,</p>
+							<p>Your smile makes every ordinary moment beautiful, and I’m endlessly grateful for your loving heart. May every dream in your heart bloom into happiness. I promise to choose you, cherish you, and hold your hand through every season of our life.</p>
+							<p class="letter-signoff">Forever Yours,<br><span>Muhammad <i class="fa-solid fa-heart" aria-hidden="true"></i></span></p>
+						</article>
+						<div class="envelope-front" aria-hidden="true"></div>
+						<div class="envelope-flap" aria-hidden="true"></div>
+						<div class="envelope-seal" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
+					</div>
+					<button class="button button-primary" id="letter-button" type="button" aria-expanded="false" aria-controls="letter-content">Read My Love Letter <i class="fa-solid fa-envelope-open" aria-hidden="true"></i></button>
+					<button class="button button-outline section-next-button step-button" type="button" data-next="cake">Make a Birthday Wish <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+				</div>
+			</section>
+
+			<section class="cake-section section-pad story-step" id="cake" aria-labelledby="cake-title" hidden>
+				<div class="cake-content reveal">
+					<p class="eyebrow">Close your eyes, darling</p>
+					<h2 id="cake-title">Make a Wish,<br><em>My Princess!</em></h2>
+					<div class="cake-scene" id="cake-scene" aria-label="A birthday cake with three lit candles">
+						<div class="cake-candles" aria-hidden="true">
+							<span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span>
+						</div>
+						<div class="cake-top"></div><div class="cake-tier cake-tier-top"></div><div class="cake-tier cake-tier-bottom"></div>
+						<div class="cake-plate"></div>
+					</div>
+					<button class="button button-outline" id="blow-button" type="button">Blow the Candles <i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i></button>
+					<p class="wish-message" id="wish-message" aria-live="polite" hidden>May all your beautiful wishes come true, Ayesha! <i class="fa-solid fa-heart" aria-hidden="true"></i></p>
+					<button class="button button-primary section-next-button step-button" type="button" data-next="love-note">Continue <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+				</div>
+			</section>
+
+			<section class="love-note-section section-pad story-step" id="love-note" aria-label="A message for Ayesha" hidden>
+				<div class="love-note reveal">
+					<span class="note-ornament" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></span>
+					<p class="love-note-main">You are my favorite person, my sweetest blessing,<br class="desktop-break"> and my forever princess.</p>
+					<p class="love-note-sub">Thank you for making my life magical.<br>I love you, Ayesha.</p>
+					<span class="note-heart" aria-hidden="true"><i class="fa-regular fa-heart"></i></span>
+					<button class="button button-outline section-next-button step-button" type="button" data-next="music">Hear Our Love Song <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+				</div>
+			</section>
+
+			<section class="music-section section-pad story-step" id="music" aria-labelledby="music-title" hidden>
+				<div class="music-card reveal">
+					<div class="music-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></div>
+					<div class="music-copy"><p class="eyebrow">A little soundtrack for us</p><h2 id="music-title">Our <em>love song</em></h2><p class="music-status" id="music-status" role="status">A soft melody, whenever you're ready.</p></div>
+					<button class="music-button" id="music-button" type="button" aria-label="Play background music" aria-pressed="false"><i id="music-icon" class="fa-solid fa-play" aria-hidden="true"></i></button>
+					<button class="button button-primary section-next-button step-button" type="button" data-next="memories">View Our Beautiful Memories <i class="fa-solid fa-images" aria-hidden="true"></i></button>
+				</div>
+			</section>
+
+			<section class="memory-section section-pad story-step" id="memories" aria-labelledby="memory-title" hidden>
+				<!-- <div class="memory-decor memory-decor-left" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
+				<div class="memory-decor memory-decor-right" aria-hidden="true"><i class="fa-solid fa-heart"></i></div> -->
+				<div class="memory-heading reveal">
+					<!-- <p class="eyebrow"><i class="fa-solid fa-star" aria-hidden="true"></i> Just You &amp; Me <i class="fa-regular fa-heart" aria-hidden="true"></i></p> -->
+					<h2 id="memory-title">  <em>Memories</em></h2>
+					<!-- <p>Every moment with you becomes a beautiful memory that I want to keep forever.</p> -->
+				</div>
+
+				<div class="memory-collage reveal" aria-label="Polaroid photographs of Ayesha and Muhammad">
+					<button class="memory-polaroid memory-polaroid-left-top" type="button" data-memory-index="1" aria-label="Open memory 2">
+						<span class="memory-tape" aria-hidden="true"></span><img src="assets/images/thum4.png" alt="A beautiful memory together" loading="lazy"><span class="memory-caption">You &amp; me</span>
+					</button>
+					<button class="memory-polaroid memory-polaroid-right-top" type="button" data-memory-index="2" aria-label="Open memory 3">
+						<span class="memory-tape" aria-hidden="true"></span><img src="assets/images/thum5.png" alt="A special moment together" loading="lazy"><span class="memory-caption">My favorite smile</span>
+					</button>
+					<button class="memory-polaroid memory-polaroid-main" type="button" data-memory-index="0" aria-label="Open main memory">
+						<span class="memory-tape memory-tape-gold" aria-hidden="true"></span><img src="assets/images/thum3.png" alt="Our most precious memory together" loading="eager"><span class="memory-caption">Forever us ♡</span>
+					</button>
+					<button class="memory-polaroid memory-polaroid-left-bottom" type="button" data-memory-index="3" aria-label="Open memory 4">
+						<span class="memory-tape" aria-hidden="true"></span><img src="assets/images/thum1.jpg" alt="A cherished moment with Ayesha" loading="lazy"><span class="memory-caption">Always this happy</span>
+					</button>
+					<button class="memory-polaroid memory-polaroid-right-bottom" type="button" data-memory-index="4" aria-label="Open memory 5">
+						<span class="memory-tape" aria-hidden="true"></span><img src="assets/images/thum2.png" alt="A precious memory we share" loading="lazy"><span class="memory-caption">One more memory</span>
+					</button>
+
+					<div class="memory-note memory-note-one"><i class="fa-solid fa-heart" aria-hidden="true"></i><span>Just You &amp; Me ♡</span></div>
+					<div class="memory-note memory-note-two"><span>My favorite place is beside you.</span><i class="fa-solid fa-heart" aria-hidden="true"></i></div>
+					<div class="memory-note memory-note-three"><span>Every little moment with you is special.</span></div>
+					<div class="memory-note memory-note-four"><span>Thank you for making my world beautiful.</span><i class="fa-solid fa-sparkles" aria-hidden="true"></i></div>
+					<div class="memory-flower memory-flower-one" aria-hidden="true"><i class="fa-solid fa-fan"></i></div>
+					<div class="memory-flower memory-flower-two" aria-hidden="true"><i class="fa-solid fa-spa"></i></div>
+					<div class="memory-spark memory-spark-one" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></div>
+					<div class="memory-spark memory-spark-two" aria-hidden="true"><i class="fa-solid fa-star"></i></div>
+				</div>
+
+				<button class="button button-primary memory-next step-button" type="button" data-next="final-surprise">Open Your Final Surprise <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+			</section>
+
+			<div class="memory-lightbox" id="memory-lightbox" role="dialog" aria-modal="true" aria-label="Memory photograph viewer" hidden>
+				<button class="memory-lightbox-close" type="button" aria-label="Close photograph viewer"><i class="fa-solid fa-xmark"></i></button>
+				<button class="memory-lightbox-prev" type="button" aria-label="Previous photograph"><i class="fa-solid fa-chevron-left"></i></button>
+				<figure class="memory-lightbox-figure"><img id="memory-lightbox-image" src="" alt=""><figcaption id="memory-lightbox-caption"></figcaption></figure>
+				<button class="memory-lightbox-next" type="button" aria-label="Next photograph"><i class="fa-solid fa-chevron-right"></i></button>
+			</div>
+
+			<section class="final-section section-pad story-step" id="final-surprise" aria-labelledby="final-title" hidden>
+				<div class="final-sky" aria-hidden="true">
+					<span class="final-star final-star-one"><i class="fa-solid fa-star"></i></span><span class="final-star final-star-two"><i class="fa-solid fa-sparkles"></i></span><span class="final-star final-star-three"><i class="fa-regular fa-star"></i></span>
+					<span class="final-flower final-flower-one"><i class="fa-solid fa-fan"></i></span><span class="final-flower final-flower-two"><i class="fa-solid fa-spa"></i></span>
+					<span class="final-heart final-heart-one"><i class="fa-regular fa-heart"></i></span><span class="final-heart final-heart-two"><i class="fa-solid fa-heart"></i></span>
+					<div class="fireworks" aria-hidden="true"><i class="firework firework-one fa-solid fa-sparkles"></i><i class="firework firework-two fa-solid fa-star"></i><i class="firework firework-three fa-solid fa-sparkles"></i><i class="firework firework-four fa-solid fa-star"></i></div>
+				</div>
+				<div class="final-copy reveal">
+					<p class="eyebrow">One last thing, my love</p>
+					<h2 id="final-title">To My Beautiful<br><em>Ayesha</em></h2>
+					<p class="final-message">You deserve all the happiness, love, and magic<br class="desktop-break"> in this universe.</p>
+					<p class="final-wish">Happy Birthday, My Forever Princess!</p>
+					<p class="final-signature">With all my love, Muhammad <i class="fa-solid fa-heart" aria-hidden="true"></i></p>
+					<button class="replay-button" id="replay-button" type="button"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> Relive the magic</button>
+				</div>
+				<footer class="site-footer">Made with love, for Ayesha <i class="fa-regular fa-heart" aria-hidden="true"></i></footer>
+			</section>
+		</main>
+	</body>
+</html>
