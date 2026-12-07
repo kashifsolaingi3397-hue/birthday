@@ -1,11 +1,85 @@
 const welcomeScreen = document.querySelector('#welcome-screen');
 const enterButton = document.querySelector('#enter-button');
 const mainContent = document.querySelector('#main-content');
+const birthdayScreen = document.querySelector('#birthday-screen');
+const birthdayForm = document.querySelector('#birthday-form');
+const birthdayInput = document.querySelector('#birthday-date');
+const birthdayError = document.querySelector('#birthday-error');
 const audio = document.querySelector('#birthday-audio');
 const musicButton = document.querySelector('#music-button');
 const musicIcon = document.querySelector('#music-icon');
 const musicStatus = document.querySelector('#music-status');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let birthdayCompleted = false;
+let birthdayMonth = 11;
+let birthdayDay = 1;
+
+function birthdayDigits() {
+	return (birthdayInput?.value || '').replace(/\D/g, '').slice(0, 8);
+}
+
+function formatBirthday(digits) {
+	if (digits.length <= 2) return digits;
+	if (digits.length <= 4) return `${digits.slice(0, 2)} / ${digits.slice(2)}`;
+	return `${digits.slice(0, 2)} / ${digits.slice(2, 4)} / ${digits.slice(4)}`;
+}
+
+function setBirthday(digits) {
+	if (!birthdayInput) return;
+	birthdayInput.value = formatBirthday(digits);
+	birthdayError.hidden = true;
+}
+
+document.querySelectorAll('#birthday-keypad [data-key]').forEach((keyButton) => {
+	keyButton.addEventListener('click', () => {
+		const digits = birthdayDigits();
+		const key = keyButton.dataset.key;
+		if (key === 'clear') setBirthday('');
+		else if (key === 'back') setBirthday(digits.slice(0, -1));
+		else if (digits.length < 8) setBirthday(digits + key);
+	});
+});
+
+birthdayForm?.addEventListener('submit', (event) => {
+	event.preventDefault();
+	const digits = birthdayDigits();
+	if (digits.length !== 8) {
+		birthdayError.hidden = false;
+		return;
+	}
+
+	const day = Number(digits.slice(0, 2));
+	const month = Number(digits.slice(2, 4));
+	const year = Number(digits.slice(4, 8));
+	const selected = new Date(year, month - 1, day);
+	const isValid = selected.getFullYear() === year
+		&& selected.getMonth() === month - 1
+		&& selected.getDate() === day
+		&& selected <= new Date();
+	if (!isValid) {
+		birthdayError.hidden = false;
+		return;
+	}
+
+	birthdayCompleted = true;
+	birthdayMonth = month - 1;
+	birthdayDay = day;
+	birthdayError.hidden = true;
+
+	const heroDate = document.querySelector('.hero .eyebrow');
+	if (heroDate) {
+		heroDate.innerHTML = `<span class="eyebrow-star"><i class="fa-solid fa-star"></i></span> ${selected.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })} <span class="eyebrow-star"><i class="fa-solid fa-sparkles"></i></span>`;
+	}
+
+	birthdayScreen.classList.add('is-leaving');
+	window.setTimeout(() => birthdayScreen.setAttribute('hidden', ''), 700);
+	welcomeScreen.hidden = false;
+	welcomeScreen.classList.remove('is-leaving');
+	welcomeScreen.setAttribute('tabindex', '-1');
+	welcomeScreen.focus({ preventScroll: true });
+	updateCountdown();
+	celebrate(28);
+});
 
 function updateMusicState(isPlaying) {
 	if (!musicButton || !musicIcon) return;
@@ -35,6 +109,20 @@ if (audio) {
 }
 
 enterButton?.addEventListener('click', () => {
+	if (!birthdayCompleted) {
+		welcomeScreen.classList.add('is-leaving');
+		window.setTimeout(() => {
+			if (welcomeScreen.classList.contains('is-leaving') && !birthdayCompleted) {
+				welcomeScreen.setAttribute('hidden', '');
+			}
+		}, 950);
+		birthdayScreen.hidden = false;
+		birthdayScreen.classList.remove('is-leaving');
+		birthdayScreen.setAttribute('tabindex', '-1');
+		birthdayScreen.focus({ preventScroll: true });
+		return;
+	}
+
 	mainContent.inert = false;
 	mainContent.removeAttribute('aria-hidden');
 	welcomeScreen.classList.add('is-leaving');
@@ -84,7 +172,11 @@ musicButton?.addEventListener('click', () => {
 
 function updateCountdown() {
 	const now = new Date();
-	const birthday = new Date(2026, 11, 1, 0, 0, 0, 0);
+	let birthday = new Date(now.getFullYear(), birthdayMonth, birthdayDay, 0, 0, 0, 0);
+	const isToday = now.getMonth() === birthdayMonth && now.getDate() === birthdayDay;
+	if (!isToday && birthday.getTime() <= now.getTime()) {
+		birthday = new Date(now.getFullYear() + 1, birthdayMonth, birthdayDay, 0, 0, 0, 0);
+	}
 	const message = document.querySelector('#countdown-message');
 	const countdown = document.querySelector('.countdown');
 

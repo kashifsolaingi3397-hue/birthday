@@ -39,6 +39,50 @@
 			<div class="welcome-bottom" aria-hidden="true"><i class="fa-solid fa-fan"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-heart"></i><i class="fa-solid fa-sparkles"></i><i class="fa-solid fa-fan"></i></div>
 		</section>
 
+		<section class="birthday-screen" id="birthday-screen" aria-labelledby="birthday-title" hidden>
+			<div class="birthday-sky" aria-hidden="true">
+				<span class="birthday-heart birthday-heart-one"><i class="fa-solid fa-heart"></i></span>
+				<span class="birthday-heart birthday-heart-two"><i class="fa-regular fa-heart"></i></span>
+				<span class="birthday-spark birthday-spark-one"><i class="fa-solid fa-star"></i></span>
+				<span class="birthday-spark birthday-spark-two"><i class="fa-solid fa-sparkles"></i></span>
+			</div>
+			<div class="birthday-card reveal is-visible">
+				<div class="birthday-icon" aria-hidden="true"><i class="fa-solid fa-cake-candles"></i></div>
+				<p class="eyebrow"><span class="eyebrow-star"><i class="fa-solid fa-star"></i></span> A special little moment <span class="eyebrow-star"><i class="fa-solid fa-sparkles"></i></span></p>
+				<h1 id="birthday-title">My Heart Beats,<br><em>Enter the Birth Date</em></h1>
+				<p class="birthday-copy">Tap your date below. The magic is almost ready.</p>
+
+				<form class="birthday-form" id="birthday-form" novalidate>
+					<label for="birthday-date">Your Date of Birth</label>
+					<div class="birthday-display">
+						<i class="fa-regular fa-calendar" aria-hidden="true"></i>
+						<input id="birthday-date" name="birthday-date" type="text" inputmode="numeric" readonly maxlength="10" placeholder="DD / MM / YYYY" aria-describedby="birthday-error">
+					</div>
+
+					<div class="birthday-keypad" id="birthday-keypad" aria-label="Birthday date keypad">
+						<button type="button" data-key="1" aria-label="1">1</button>
+						<button type="button" data-key="2" aria-label="2">2</button>
+						<button type="button" data-key="3" aria-label="3">3</button>
+						<button type="button" data-key="4" aria-label="4">4</button>
+						<button type="button" data-key="5" aria-label="5">5</button>
+						<button type="button" data-key="6" aria-label="6">6</button>
+						<button type="button" data-key="7" aria-label="7">7</button>
+						<button type="button" data-key="8" aria-label="8">8</button>
+						<button type="button" data-key="9" aria-label="9">9</button>
+						<button type="button" class="keypad-clear" data-key="clear" aria-label="Clear date"><i class="fa-solid fa-trash-can"></i></button>
+						<button type="button" data-key="0" aria-label="0">0</button>
+						<button type="button" class="keypad-back" data-key="back" aria-label="Delete last digit"><i class="fa-solid fa-delete-left"></i></button>
+					</div>
+
+					<p class="birthday-error" id="birthday-error" role="alert" hidden>Please enter a valid date of birth.</p>
+					<button class="button button-primary birthday-next" id="birthday-next-button" type="submit">
+						Show My Magic <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+					</button>
+				</form>
+				<p class="birthday-signoff">A beautiful surprise for someone special</p>
+			</div>
+		</section>
+
 		<main id="main-content" class="site-content" inert aria-hidden="true">
 			<header class="topbar">
 				 

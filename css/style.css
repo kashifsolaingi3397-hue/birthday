@@ -24,6 +24,41 @@ a { color: inherit; }
 .ambient-glow { position: fixed; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 9% 9%, rgba(245, 220, 232, .42), transparent 34%), radial-gradient(ellipse at 92% 78%, rgba(225, 214, 240, .34), transparent 36%); }
 .effects-layer { position: fixed; z-index: 20; inset: 0; overflow: hidden; pointer-events: none; }
 
+.birthday-screen { position: fixed; z-index: 55; inset: 0; display: grid; min-height: 100svh; place-items: center; overflow-y: auto; padding: clamp(1rem, 3vw, 2rem); background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.88), transparent 38%), linear-gradient(145deg, #f7e1ec 0%, #ece4f7 52%, #faeee5 100%); }
+.birthday-sky { position: absolute; inset: 0; overflow: hidden; background-image: radial-gradient(2px 2px at 12% 17%, #fff 60%, transparent), radial-gradient(1.5px 1.5px at 86% 22%, #fff 60%, transparent), radial-gradient(2px 2px at 18% 78%, #dfbaca 60%, transparent), radial-gradient(1px 1px at 73% 82%, #cdb9df 60%, transparent); }
+.birthday-card { position: relative; z-index: 2; width: min(520px, 100%); border: 1px solid rgba(193,151,178,.42); border-radius: 28px; padding: clamp(1.4rem, 4vw, 2.5rem); background: rgba(255,255,252,.84); box-shadow: 0 24px 70px rgba(111,78,103,.16); text-align: center; backdrop-filter: blur(14px); animation: welcome-rise .8s both; }
+.birthday-icon { display: grid; width: 64px; height: 64px; place-items: center; margin: 0 auto .85rem; border: 1px solid rgba(201,167,107,.55); border-radius: 50%; color: #fff; background: linear-gradient(145deg,#ac6d91,#d59ab4); box-shadow: 0 12px 28px rgba(156,89,127,.18); font-size: 1.55rem; }
+.birthday-card h1 { margin: 0; font-family: var(--serif); font-size: clamp(2.15rem, 7vw, 3.7rem); font-weight: 500; line-height: 1.07; }
+.birthday-card h1 em { color: var(--berry); font-weight: 400; }
+.birthday-copy { margin: .85rem 0 1.15rem; color: var(--muted); font-size: .91rem; }
+.birthday-form { display: grid; width: min(340px,100%); gap: .65rem; margin: 0 auto; }
+.birthday-form label { color: #806a7b; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.birthday-display { position: relative; }
+.birthday-display i { position: absolute; z-index: 2; top: 50%; left: 1rem; color: var(--berry); transform: translateY(-50%); }
+.birthday-display input { width: 100%; height: 52px; border: 1px solid #dfbccf; border-radius: 999px; outline: none; padding: 0 1rem 0 2.85rem; color: #6e4f65; background: rgba(255,255,255,.96); font-family: var(--serif); font-size: 1.08rem; letter-spacing: .08em; text-align: left; }
+.birthday-display input:focus { border-color: var(--berry); box-shadow: 0 0 0 4px rgba(156,89,127,.11); }
+.birthday-keypad { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; }
+.birthday-keypad button { height: 44px; border: 1px solid rgba(190,145,172,.42); border-radius: 12px; color: #76566b; background: linear-gradient(145deg,rgba(255,255,255,.96),rgba(247,232,241,.92)); box-shadow: 0 5px 12px rgba(121,82,108,.07); cursor: pointer; font-size: 1.02rem; font-weight: 700; transition: transform .16s ease, box-shadow .16s ease, color .16s ease, background .16s ease; }
+.birthday-keypad button:nth-child(3n+1) { background: linear-gradient(145deg,#fff,#f7e8f1); }.birthday-keypad button:nth-child(3n+2) { background: linear-gradient(145deg,#fff,#eee8f8); }.birthday-keypad button:nth-child(3n) { background: linear-gradient(145deg,#fff,#f8eee2); }
+.birthday-keypad button:hover, .birthday-keypad button:focus-visible { border-color: #bd7e9e; color: #fff; background: linear-gradient(145deg,#bd7f9e,#9c597f); box-shadow: 0 8px 18px rgba(156,89,127,.22); transform: translateY(-2px) scale(1.03); outline: none; }
+.birthday-keypad .keypad-clear, .birthday-keypad .keypad-back { color: #9b7188; background: linear-gradient(145deg,#fff9fb,#f1e5ef); }
+.birthday-error { margin: -.1rem 0 0; color: #a44c70; font-size: .76rem; }
+.birthday-next { width: 100%; margin-top: .15rem; }
+.birthday-signoff { margin: 1rem 0 0; color: #9b8998; font-family: var(--serif); font-size: .86rem; font-style: italic; }
+.birthday-heart, .birthday-spark { position: absolute; color: rgba(171,103,145,.38); animation: float-gentle 6s ease-in-out infinite; }.birthday-heart-one { top: 17%; left: 12%; font-size: 2rem; }.birthday-heart-two { right: 13%; bottom: 17%; font-size: 1.5rem; }.birthday-spark { color: rgba(201,167,107,.72); animation: twinkle 3s ease-in-out infinite; }.birthday-spark-one { top: 23%; right: 12%; }.birthday-spark-two { bottom: 21%; left: 10%; }
+.birthday-screen.is-leaving { visibility: hidden; opacity: 0; transition: opacity .7s ease, visibility .7s ease; }
+@media (max-width:480px) {
+	.birthday-screen { align-items: start; padding: .75rem; }
+	.birthday-card { margin: .35rem auto; border-radius: 22px; padding: 1.15rem .9rem 1rem; }
+	.birthday-icon { width: 54px; height: 54px; margin-bottom: .65rem; font-size: 1.35rem; }
+	.birthday-card .eyebrow { margin-bottom: .7rem; font-size: .58rem; }
+	.birthday-card h1 { font-size: clamp(1.95rem,9vw,2.55rem); }
+	.birthday-copy { margin: .65rem 0 .8rem; font-size: .82rem; }
+	.birthday-display input { height: 48px; }
+	.birthday-keypad { gap: 5px; }.birthday-keypad button { height: 40px; }
+	.birthday-signoff { margin-top: .7rem; }
+}
+
 .welcome-screen { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; overflow: hidden; padding: 2rem; background: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.82), transparent 42%), linear-gradient(145deg, #f8e9f1 0%, #eee6f8 50%, #fff3e8 100%); transition: opacity .9s ease, visibility .9s ease; }
 .welcome-screen.is-leaving { visibility: hidden; opacity: 0; }
 .welcome-sky { position: absolute; inset: 0; overflow: hidden; background-image: radial-gradient(2px 2px at 9% 16%, #fff 60%, transparent), radial-gradient(2px 2px at 22% 68%, #fff 60%, transparent), radial-gradient(1.5px 1.5px at 83% 18%, #fff 60%, transparent), radial-gradient(2px 2px at 75% 73%, #fff 60%, transparent), radial-gradient(1px 1px at 59% 11%, #c7a6ce 60%, transparent), radial-gradient(1.5px 1.5px at 42% 84%, #fff 60%, transparent), radial-gradient(1px 1px at 91% 49%, #c7a6ce 60%, transparent); background-size: 100% 100%; }
