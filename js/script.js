@@ -95,7 +95,7 @@ function playMusic() {
 		if (musicStatus) musicStatus.textContent = 'Playing softly in the background.';
 	}).catch(() => {
 		updateMusicState(false);
-		if (musicStatus) musicStatus.textContent = 'Add assets/music/birthday-music.mp3 to hear our song.';
+		if (musicStatus) musicStatus.textContent = 'Music could not be played. Please try again.';
 	});
 }
 
@@ -104,7 +104,7 @@ if (audio) {
 	audio.addEventListener('pause', () => updateMusicState(false));
 	audio.addEventListener('error', () => {
 		updateMusicState(false);
-		if (musicStatus) musicStatus.textContent = 'Add assets/music/birthday-music.mp3 to hear our song.';
+		if (musicStatus) musicStatus.textContent = 'Could not load assets/music/URDU FULL SONG.mp3.';
 	});
 }
 
@@ -127,7 +127,6 @@ enterButton?.addEventListener('click', () => {
 	mainContent.removeAttribute('aria-hidden');
 	welcomeScreen.classList.add('is-leaving');
 	window.setTimeout(() => welcomeScreen.setAttribute('hidden', ''), 950);
-	playMusic();
 	document.querySelector('#home').setAttribute('tabindex', '-1');
 	document.querySelector('#home').focus({ preventScroll: true });
 });
@@ -281,7 +280,7 @@ replayButton?.addEventListener('click', () => {
 	window.history.replaceState(null, '', '#home');
 	window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
 	if (audio.error) {
-		musicStatus.textContent = 'Add assets/music/birthday-music.mp3 to hear our song.';
+		musicStatus.textContent = 'Could not load assets/music/URDU FULL SONG.mp3.';
 	}
 	celebrate(55);
 });
