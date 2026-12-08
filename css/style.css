@@ -860,13 +860,13 @@ h2 em,
 		align-items: center;
 		justify-content: flex-start;
 		padding: 0 1.25rem 2.5rem;
-		background-position: center clamp(10rem, 45vw, 12rem);
+		background-position: center clamp(18rem, 72vw, 20rem);
 		background-size: 100% auto;
 		--section-banner-offset: 0px;
 	}
 	.hero .section-banner { width: calc(100% + 2.5rem); flex: none; margin-top: 0; margin-left: 0; }
-	.hero-copy { width: min(55vw, 17rem); margin: clamp(1.5rem, 4vh, 2rem) auto 0; padding: 0 .15rem 1rem; }
-	.hero h1 { font-size: clamp(2.1rem, 8.5vw, 2.8rem); line-height: 1.1; }
+	.hero-copy { width: min(72vw, 22rem); margin: clamp(1.5rem, 4vh, 2rem) auto 0; padding: 0 .15rem 1rem; }
+	.hero h1 { font-size: clamp(1.9rem, 8vw, 2.8rem); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; text-shadow: 0 2px 22px rgba(239,207,122,.18); }
 	.hero-message { margin: 1rem 0 .6rem; font-size: clamp(.82rem, 3.8vw, .94rem); line-height: 1.55; }
 	.hero-signature { margin-top: .9rem; font-size: .9rem; gap: .55rem; }
 	.hero .text-link { margin-top: 1.3rem; }
