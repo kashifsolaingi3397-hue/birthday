@@ -10,6 +10,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css">
 		<link rel="stylesheet" href="css/style.css">
 		<script src="js/script.js" defer></script>
 	</head>
@@ -20,6 +21,7 @@
 		<div id="effects-layer" class="effects-layer" aria-hidden="true"></div>
 
 		<section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
+			<img class="section-banner" src="assets/images/navbaner.png" alt="" aria-hidden="true">
 			<div class="welcome-sky" aria-hidden="true">
 				<span class="welcome-heart heart-one"><i class="fa-solid fa-heart"></i></span>
 				<span class="welcome-heart heart-two"><i class="fa-regular fa-heart"></i></span>
@@ -40,6 +42,7 @@
 		</section>
 
 		<section class="birthday-screen" id="birthday-screen" aria-labelledby="birthday-title" hidden>
+			<img class="section-banner" src="assets/images/navbaner.png" alt="" aria-hidden="true">
 			<div class="birthday-sky" aria-hidden="true">
 				<span class="birthday-heart birthday-heart-one"><i class="fa-solid fa-heart"></i></span>
 				<span class="birthday-heart birthday-heart-two"><i class="fa-regular fa-heart"></i></span>
@@ -89,6 +92,7 @@
 			</header>
 
 			<section class="hero story-step" id="home" aria-labelledby="hero-title">
+				<img class="section-banner" src="assets/images/navbaner.png" alt="" aria-hidden="true">
 				<div class="hero-sky" aria-hidden="true">
 					<span class="hero-star star-a"><i class="fa-solid fa-star"></i></span><span class="hero-star star-b"><i class="fa-solid fa-sparkles"></i></span><span class="hero-star star-c"><i class="fa-regular fa-star"></i></span>
 					<span class="hero-butterfly butterfly-a"><i class="fa-solid fa-butterfly"></i></span><span class="hero-butterfly butterfly-b"><i class="fa-solid fa-butterfly"></i></span>
@@ -108,6 +112,7 @@
 			</section>
 
 			<section class="countdown-section section-pad story-step" id="countdown" aria-labelledby="countdown-title" hidden>
+				<img class="section-banner" src="assets/images/navbaner.png" alt="" aria-hidden="true">
 				<div class="section-heading reveal">
 					<p class="eyebrow">A moment worth celebrating</p>
 					<h2 id="countdown-title">The magic is <em>all yours</em></h2>
@@ -127,33 +132,37 @@
 			</section>
 
 			<section class="gift-section section-pad story-step" id="gift" aria-labelledby="gift-title" hidden>
-				<div class="gift-layout reveal">
-					<div class="gift-copy">
-						<p class="eyebrow">A present from my heart</p>
-						<h2 id="gift-title">A little box<br>full of <em>love</em></h2>
-						<p class="section-intro">There's something special inside, chosen just for the person who makes every day brighter.</p>
-					</div>
-					<div class="gift-art">
-						<div class="gift-sparkle sparkle-left" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></div><div class="gift-sparkle sparkle-right" aria-hidden="true"><i class="fa-solid fa-star"></i></div>
-						<div class="gift-box" id="gift-box" aria-hidden="true">
-							<div class="gift-lid"><span class="gift-bow"></span></div>
-							<div class="gift-box-body"><span class="gift-ribbon"></span><span class="gift-heart"><i class="fa-solid fa-heart"></i></span></div>
+				<img class="section-banner" src="assets/images/navbaner.png" alt="" aria-hidden="true">
+				<div class="container gift-layout reveal">
+					<div class="row gift-row">
+						<div class="col-12 col-md-7 gift-copy">
+							<p class="eyebrow">A present from my heart</p>
+							<h2 id="gift-title">A little box<br>full of <em>love</em></h2>
+							<p class="section-intro">There's something special inside, chosen just for the person who makes every day brighter.</p>
 						</div>
-						<div class="gift-shadow" aria-hidden="true"></div>
-						<div class="gift-message" id="gift-message" hidden aria-live="polite">
-							<span class="message-sparkle" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
-							<p>My greatest gift is getting to love you, Ayesha. May this year bring you every beautiful thing your heart has been wishing for.</p>
-							<span class="message-signature">All my love, always <i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+						<div class="col-12 col-md-7 gift-art">
+							<div class="gift-sparkle sparkle-left" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></div><div class="gift-sparkle sparkle-right" aria-hidden="true"><i class="fa-solid fa-star"></i></div>
+							<div class="gift-box" id="gift-box" aria-hidden="true">
+								<div class="gift-lid"><span class="gift-bow"></span></div>
+								<div class="gift-box-body"><span class="gift-ribbon"></span><span class="gift-heart"><i class="fa-solid fa-heart"></i></span></div>
+							</div>
+							<div class="gift-shadow" aria-hidden="true"></div>
+							<div class="gift-message" id="gift-message" hidden aria-live="polite">
+								<span class="message-sparkle" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+								<p>My greatest gift is getting to love you, Ayesha. May this year bring you every beautiful thing your heart has been wishing for.</p>
+								<span class="message-signature">All my love, always <i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+							</div>
 						</div>
-					</div>
-					<div class="gift-actions">
-						<button class="button button-outline" id="gift-button" type="button" aria-expanded="false" aria-controls="gift-message">Open Your Special Gift <i class="fa-solid fa-gift" aria-hidden="true"></i></button>
-						<button class="button button-primary section-next-button step-button" type="button" data-next="love-letter">Read the Love Letter <i class="fa-solid fa-envelope-open" aria-hidden="true"></i></button>
+						<div class="col-12 col-md-7 gift-actions">
+							<button class="button button-outline" id="gift-button" type="button" aria-expanded="false" aria-controls="gift-message">Open Your Special Gift <i class="fa-solid fa-gift" aria-hidden="true"></i></button>
+							<button class="button button-primary section-next-button step-button" type="button" data-next="love-letter">Read the Love Letter <i class="fa-solid fa-envelope-open" aria-hidden="true"></i></button>
+						</div>
 					</div>
 				</div>
 			</section>
 
 			<section class="letter-section section-pad story-step" id="love-letter" aria-labelledby="letter-title" hidden>
+				<img class="section-banner" src="assets/images/navbaner.png" alt="" aria-hidden="true">
 				<div class="section-heading reveal">
 					<p class="eyebrow">Words from my heart</p>
 					<h2 id="letter-title">A letter for <em>my love</em></h2>
@@ -178,6 +187,7 @@
 			</section>
 
 			<section class="cake-section section-pad story-step" id="cake" aria-labelledby="cake-title" hidden>
+				<img class="section-banner" src="assets/images/navbaner.png" alt="" aria-hidden="true">
 				<div class="cake-content reveal">
 					<p class="eyebrow">Close your eyes, darling</p>
 					<h2 id="cake-title">Make a Wish,<br><em>My Princess!</em></h2>
@@ -195,6 +205,7 @@
 			</section>
 
 			<section class="love-note-section section-pad story-step" id="love-note" aria-label="A message for Ayesha" hidden>
+				<img class="section-banner" src="assets/images/navbaner.png" alt="" aria-hidden="true">
 				<div class="love-note reveal">
 					<span class="note-ornament" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></span>
 					<p class="love-note-main">You are my favorite person, my sweetest blessing,<br class="desktop-break"> and my forever princess.</p>
@@ -205,6 +216,7 @@
 			</section>
 
 			<section class="music-section section-pad story-step" id="music" aria-labelledby="music-title" hidden>
+				<img class="section-banner" src="assets/images/navbaner.png" alt="" aria-hidden="true">
 				<div class="music-card reveal">
 					<div class="music-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></div>
 					<div class="music-copy"><p class="eyebrow">A little soundtrack for us</p><h2 id="music-title">Our <em>love song</em></h2><p class="music-status" id="music-status" role="status">A soft melody, whenever you're ready.</p></div>
@@ -215,6 +227,7 @@
 			</section>
 
 			<section class="memory-section section-pad story-step" id="memories" aria-labelledby="memory-title" hidden>
+				<img class="section-banner" src="assets/images/navbaner.png" alt="" aria-hidden="true">
 				<!-- <div class="memory-decor memory-decor-left" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
 				<div class="memory-decor memory-decor-right" aria-hidden="true"><i class="fa-solid fa-heart"></i></div> -->
 				<div class="memory-heading reveal">
@@ -261,6 +274,7 @@
 			</div>
 
 			<section class="final-section section-pad story-step" id="final-surprise" aria-labelledby="final-title" hidden>
+				<img class="section-banner" src="assets/images/navbaner.png" alt="" aria-hidden="true">
 				<div class="final-sky" aria-hidden="true">
 					<span class="final-star final-star-one"><i class="fa-solid fa-star"></i></span><span class="final-star final-star-two"><i class="fa-solid fa-sparkles"></i></span><span class="final-star final-star-three"><i class="fa-regular fa-star"></i></span>
 					<span class="final-flower final-flower-one"><i class="fa-solid fa-fan"></i></span><span class="final-flower final-flower-two"><i class="fa-solid fa-spa"></i></span>
