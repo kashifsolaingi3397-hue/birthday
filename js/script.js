@@ -11,8 +11,8 @@ const musicIcon = document.querySelector('#music-icon');
 const musicStatus = document.querySelector('#music-status');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let birthdayCompleted = false;
-let birthdayMonth = 11;
-let birthdayDay = 1;
+let birthdayMonth = 10;
+let birthdayDay = 11;
 
 function birthdayDigits() {
 	return (birthdayInput?.value || '').replace(/\D/g, '').slice(0, 8);
@@ -71,12 +71,20 @@ birthdayForm?.addEventListener('submit', (event) => {
 		heroDate.innerHTML = `<span class="eyebrow-star"><i class="fa-solid fa-star"></i></span> ${selected.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })} <span class="eyebrow-star"><i class="fa-solid fa-sparkles"></i></span>`;
 	}
 
-	birthdayScreen.classList.add('is-leaving');
-	window.setTimeout(() => birthdayScreen.setAttribute('hidden', ''), 700);
-	welcomeScreen.hidden = false;
+	mainContent.inert = false;
+	mainContent.removeAttribute('aria-hidden');
+	document.querySelectorAll('.story-step').forEach((section) => section.removeAttribute('hidden'));
+	welcomeScreen.hidden = true;
 	welcomeScreen.classList.remove('is-leaving');
-	welcomeScreen.setAttribute('tabindex', '-1');
-	welcomeScreen.focus({ preventScroll: true });
+	window.history.replaceState(null, '', '#home');
+	birthdayScreen.classList.add('is-leaving');
+	const home = document.querySelector('#home');
+	home.setAttribute('tabindex', '-1');
+	window.setTimeout(() => {
+		birthdayScreen.setAttribute('hidden', '');
+		home.focus({ preventScroll: true });
+		home.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
+	}, 700);
 	updateCountdown();
 	celebrate(28);
 });
@@ -125,19 +133,19 @@ enterButton?.addEventListener('click', () => {
 
 	mainContent.inert = false;
 	mainContent.removeAttribute('aria-hidden');
+	document.querySelectorAll('.story-step').forEach((section) => section.removeAttribute('hidden'));
 	welcomeScreen.classList.add('is-leaving');
 	window.setTimeout(() => welcomeScreen.setAttribute('hidden', ''), 950);
-	document.querySelector('#home').setAttribute('tabindex', '-1');
-	document.querySelector('#home').focus({ preventScroll: true });
+	const home = document.querySelector('#home');
+	home.setAttribute('tabindex', '-1');
+	home.focus({ preventScroll: true });
+	window.history.replaceState(null, '', '#home');
+	home.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
 });
 
 function openStoryStep(nextId) {
 	const nextSection = document.querySelector(`#${nextId}`);
 	if (!nextSection) return;
-
-	document.querySelectorAll('.story-step:not([hidden])').forEach((section) => {
-		if (section !== nextSection) section.setAttribute('hidden', '');
-	});
 
 	nextSection.removeAttribute('hidden');
 	window.history.replaceState(null, '', `#${nextId}`);
@@ -148,11 +156,6 @@ function openStoryStep(nextId) {
 			heading.setAttribute('tabindex', '-1');
 			heading.focus({ preventScroll: true });
 		}
-		if (nextId === 'memories') {
-			window.scrollTo({ top: nextSection.offsetTop - 12, behavior: reducedMotion ? 'instant' : 'smooth' });
-		} else {
-			nextSection.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
-		}
 	}, 30);
 }
 
@@ -162,6 +165,52 @@ document.querySelectorAll('.step-button').forEach((button) => {
 		openStoryStep(button.dataset.next);
 	});
 });
+
+const photoSliderTrack = document.querySelector('#hero-slider-track');
+const photoSlides = Array.from(photoSliderTrack?.querySelectorAll('.hero-slide') || []);
+const previousPhotoButton = document.querySelector('#hero-slider-prev');
+const nextPhotoButton = document.querySelector('#hero-slider-next');
+const photoSliderStatus = document.querySelector('#hero-slider-status');
+let activePhotoIndex = 0;
+
+function photoSliderVisibleCount() {
+	if (!photoSliderTrack || !photoSlides.length) return 1;
+	const slideWidth = photoSlides[0].getBoundingClientRect().width;
+	return slideWidth ? Math.max(1, Math.round(photoSliderTrack.clientWidth / slideWidth)) : 1;
+}
+
+function updatePhotoSlider() {
+	if (!photoSliderTrack || !photoSlides.length || !photoSliderStatus || !previousPhotoButton || !nextPhotoButton) return;
+	const visibleCount = photoSliderVisibleCount();
+	const maxIndex = Math.max(0, photoSlides.length - visibleCount);
+	const slideWidth = photoSlides[0].getBoundingClientRect().width;
+	activePhotoIndex = Math.min(maxIndex, Math.max(0, Math.round(photoSliderTrack.scrollLeft / slideWidth)));
+	const firstVisiblePhoto = activePhotoIndex + 1;
+	const lastVisiblePhoto = Math.min(photoSlides.length, activePhotoIndex + visibleCount);
+	photoSliderStatus.textContent = visibleCount > 1
+		? `Photos ${firstVisiblePhoto}-${lastVisiblePhoto} of ${photoSlides.length}`
+		: `Photo ${firstVisiblePhoto} of ${photoSlides.length}`;
+	previousPhotoButton.disabled = activePhotoIndex === 0;
+	nextPhotoButton.disabled = activePhotoIndex === maxIndex;
+}
+
+function movePhotoSlider(direction) {
+	if (!photoSliderTrack || !photoSlides.length) return;
+	const nextIndex = Math.min(
+		Math.max(0, photoSlides.length - photoSliderVisibleCount()),
+		Math.max(0, activePhotoIndex + direction)
+	);
+	photoSliderTrack.scrollTo({
+		left: photoSlides[nextIndex].offsetLeft,
+		behavior: reducedMotion ? 'instant' : 'smooth'
+	});
+}
+
+previousPhotoButton?.addEventListener('click', () => movePhotoSlider(-1));
+nextPhotoButton?.addEventListener('click', () => movePhotoSlider(1));
+photoSliderTrack?.addEventListener('scroll', updatePhotoSlider, { passive: true });
+window.addEventListener('resize', updatePhotoSlider);
+updatePhotoSlider();
 
 musicButton?.addEventListener('click', () => {
 	if (!audio) return;
@@ -272,11 +321,6 @@ function celebrate(amount) {
 
 const replayButton = document.querySelector('#replay-button');
 replayButton?.addEventListener('click', () => {
-	document.querySelectorAll('.story-step').forEach((section) => {
-		if (section.id !== 'home') section.setAttribute('hidden', '');
-	});
-	const home = document.querySelector('#home');
-	home.removeAttribute('hidden');
 	window.history.replaceState(null, '', '#home');
 	window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
 	if (audio.error) {
