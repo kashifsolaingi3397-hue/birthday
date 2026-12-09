@@ -25,6 +25,7 @@ a { color: inherit; }
 .effects-layer { position: fixed; z-index: 20; inset: 0; overflow: hidden; pointer-events: none; }
 
 .birthday-screen { position: fixed; z-index: 55; inset: 0; display: grid; min-height: 100svh; place-items: center; overflow-y: auto; padding: clamp(1rem, 3vw, 2rem); background: radial-gradient(circle at 50% 38%, rgba(171,96,140,.18), transparent 28%), radial-gradient(circle at 18% 78%, rgba(117,94,164,.14), transparent 24%), linear-gradient(145deg, #17121d 0%, #221728 52%, #17151f 100%); }
+.birthday-screen > .section-banner { position: absolute; z-index: 1; top: 0; }
 .birthday-sky { position: absolute; inset: 0; overflow: hidden; background-image: radial-gradient(2px 2px at 12% 17%, #dcb7cd 60%, transparent), radial-gradient(1.5px 1.5px at 86% 22%, #d0c0eb 60%, transparent), radial-gradient(2px 2px at 18% 78%, #b982a4 60%, transparent), radial-gradient(1px 1px at 73% 82%, #927db3 60%, transparent); }
 .birthday-card { position: relative; z-index: 2; width: min(520px, 100%); border: 1px solid rgba(224,184,207,.18); border-radius: 28px; padding: clamp(1.4rem, 4vw, 2.5rem); background: linear-gradient(145deg,rgba(48,35,52,.94),rgba(35,28,44,.92)); box-shadow: 0 28px 90px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.05); text-align: center; backdrop-filter: blur(18px); animation: welcome-rise .8s both; }
 .birthday-icon { display: grid; width: 64px; height: 64px; place-items: center; margin: 0 auto .85rem; border: 1px solid rgba(232,194,118,.42); border-radius: 50%; color: #fff7fb; background: linear-gradient(145deg,#9d5d82,#c887a8); box-shadow: 0 12px 28px rgba(199,120,159,.22), 0 0 24px rgba(215,161,189,.08); font-size: 1.55rem; }
@@ -51,8 +52,8 @@ a { color: inherit; }
 .birthday-heart, .birthday-spark { position: absolute; color: rgba(218,157,191,.42); animation: float-gentle 6s ease-in-out infinite; }.birthday-heart-one { top: 17%; left: 12%; font-size: 2rem; }.birthday-heart-two { right: 13%; bottom: 17%; font-size: 1.5rem; }.birthday-spark { color: rgba(232,194,123,.72); animation: twinkle 3s ease-in-out infinite; }.birthday-spark-one { top: 23%; right: 12%; }.birthday-spark-two { bottom: 21%; left: 10%; }
 .birthday-screen.is-leaving { visibility: hidden; opacity: 0; transition: opacity .7s ease, visibility .7s ease; }
 @media (max-width:480px) {
-	.birthday-screen { align-items: start; padding: .75rem; }
-	.birthday-card { margin: .35rem auto; border-radius: 22px; padding: 1.15rem .9rem 1rem; }
+	.birthday-screen { align-items: center; padding: .75rem; }
+	.birthday-card { margin: 0 auto; border-radius: 22px; padding: 1.15rem .9rem 1rem; }
 	.birthday-icon { width: 54px; height: 54px; margin-bottom: .65rem; font-size: 1.35rem; }
 	.birthday-card .eyebrow { margin-bottom: .7rem; font-size: .58rem; }
 	.birthday-card h1 { font-size: clamp(1.95rem,9vw,2.55rem); }
@@ -60,6 +61,20 @@ a { color: inherit; }
 	.birthday-display input { height: 48px; }
 	.birthday-keypad { gap: 5px; }.birthday-keypad button { height: 40px; }
 	.birthday-signoff { margin-top: .7rem; }
+}
+
+@media (max-width:480px) and (max-height:700px) {
+	.birthday-screen { align-items: center; padding: .5rem .75rem; }
+	.birthday-card { padding: .75rem .85rem .7rem; }
+	.birthday-icon { width: 42px; height: 42px; margin-bottom: .45rem; font-size: 1.1rem; }
+	.birthday-card .eyebrow { margin-bottom: .45rem; }
+	.birthday-card h1 { font-size: clamp(1.65rem,8vw,2.15rem); }
+	.birthday-copy { margin: .45rem 0 .55rem; }
+	.birthday-form { gap: .45rem; }
+	.birthday-display input { height: 44px; }
+	.birthday-keypad { gap: 4px; }
+	.birthday-keypad button { height: 34px; }
+	.birthday-signoff { display: none; }
 }
 
 .welcome-screen { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; overflow: hidden; padding: 2rem; background: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.82), transparent 42%), linear-gradient(145deg, #f8e9f1 0%, #eee6f8 50%, #fff3e8 100%); transition: opacity .9s ease, visibility .9s ease; }
@@ -855,7 +870,7 @@ h2 em,
 	.hero {
 		display: flex;
 		height: auto;
-		min-height: max(100svh, 42rem);
+		min-height: 39rem;
 		flex-direction: column;
 		align-items: center;
 		justify-content: flex-start;
@@ -879,6 +894,7 @@ h2 em,
 	padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) clamp(3rem, 6vw, 4.5rem);
 	background: #000;
 }
+.hero-moments-banner { display: none; }
 .hero-moments .hero-slider { margin: 0 auto; }
 .hero-slider {
 	position: relative;
@@ -1152,6 +1168,25 @@ h2 em,
 	.birthday-screen { --section-banner-offset: .75rem; }
 	.memory-section { --section-banner-offset: 1.25rem; }
 	.final-section { --section-banner-offset: 4rem; }
+
+	.hero-moments {
+		overflow: visible;
+		padding: 4.2rem 1rem 3rem;
+	}
+	.hero-moments-banner {
+		position: absolute;
+		z-index: 2;
+		top: clamp(-4.5rem, -17vw, -3.6rem);
+		left: 50%;
+		display: block;
+		width: 100vw;
+		height: clamp(3.6rem, 17vw, 4.5rem);
+		object-fit: cover;
+		object-position: center top;
+		pointer-events: none;
+		transform: translateX(-50%);
+	}
+	.hero-moments .hero-slider { margin: 0 auto; }
 }
 
 /* Carry the gift section's black-and-gold palette through the full surprise. */
