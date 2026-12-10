@@ -851,12 +851,12 @@ h2 em,
 
 .hero {
 	display: flex;
-	min-height: max(120svh, 900px);
+	/* min-height: max(120svh, 900px); */
 	flex-direction: column;
 	align-items: center;
 	justify-content: space-between;
 	height: auto;
-	padding: 0 2rem 2.5rem;
+	/* padding: 0 2rem 2.5rem; */
 	background: #000 url("../assets/images/backsection.png") center / cover no-repeat;
 	background-position: center bottom;
 	background-size: 100% auto;
@@ -914,37 +914,34 @@ h2 em,
 	scrollbar-width: none;
 }
 .hero-slider-track::-webkit-scrollbar { display: none; }
-.hero-slide { min-width: 0; margin: 0; padding: 0 .5rem; scroll-snap-align: start; }
+.hero-slide { flex: 0 0 25%; min-width: 0; margin: 0; padding: 0 .5rem; scroll-snap-align: start; }
 .hero-slide-card {
 	height: 100%;
-	border: 1px solid rgba(239,207,122,.35);
-	border-radius: 14px;
-	padding: .55rem;
-	background: rgba(15,12,8,.82);
-	box-shadow: 0 14px 32px rgba(0,0,0,.4),0 0 18px rgba(239,207,122,.06);
-	transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+	overflow: hidden;
+	border: 0;
+	border-radius: 22px;
+	padding: 0;
+	background: transparent;
 }
-.hero-slide-card:hover { border-color: rgba(239,207,122,.72); box-shadow: 0 18px 38px rgba(0,0,0,.5),0 0 24px rgba(239,207,122,.12); transform: translateY(-4px); }
 .hero-slide img {
 	display: block;
 	width: 100%;
-	height: clamp(150px, 12vw, 190px);
-	border-radius: 9px;
-	background: #080808;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	border-radius: 40px;
+	/* background: #211a25; */
 	object-fit: contain;
 	object-position: center;
 }
-.hero-slide figcaption {
-	display: flex;
-	align-items: center;
-	gap: .6rem;
-	padding: .7rem .35rem .2rem;
-	color: #f3ead2;
-	font-family: var(--serif);
-	font-size: .9rem;
-	font-style: italic;
+
+@media (max-width: 700px) {
+	.hero-slide { flex-basis: 100%; }
+	.hero-slide img { aspect-ratio: 4 / 5; }
 }
-.hero-slide-number { color: #efcf7a; font-family: var(--sans); font-size: .62rem; font-style: normal; letter-spacing: .12em; }
+
+@media (min-width: 701px) and (max-width: 900px) {
+	.hero-slide { flex-basis: 50%; }
+}
 .hero-slider-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .85rem; }
 .hero-slider-control {
 	display: grid;

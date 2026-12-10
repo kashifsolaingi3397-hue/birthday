@@ -166,52 +166,6 @@ document.querySelectorAll('.step-button').forEach((button) => {
 	});
 });
 
-const photoSliderTrack = document.querySelector('#hero-slider-track');
-const photoSlides = Array.from(photoSliderTrack?.querySelectorAll('.hero-slide') || []);
-const previousPhotoButton = document.querySelector('#hero-slider-prev');
-const nextPhotoButton = document.querySelector('#hero-slider-next');
-const photoSliderStatus = document.querySelector('#hero-slider-status');
-let activePhotoIndex = 0;
-
-function photoSliderVisibleCount() {
-	if (!photoSliderTrack || !photoSlides.length) return 1;
-	const slideWidth = photoSlides[0].getBoundingClientRect().width;
-	return slideWidth ? Math.max(1, Math.round(photoSliderTrack.clientWidth / slideWidth)) : 1;
-}
-
-function updatePhotoSlider() {
-	if (!photoSliderTrack || !photoSlides.length || !photoSliderStatus || !previousPhotoButton || !nextPhotoButton) return;
-	const visibleCount = photoSliderVisibleCount();
-	const maxIndex = Math.max(0, photoSlides.length - visibleCount);
-	const slideWidth = photoSlides[0].getBoundingClientRect().width;
-	activePhotoIndex = Math.min(maxIndex, Math.max(0, Math.round(photoSliderTrack.scrollLeft / slideWidth)));
-	const firstVisiblePhoto = activePhotoIndex + 1;
-	const lastVisiblePhoto = Math.min(photoSlides.length, activePhotoIndex + visibleCount);
-	photoSliderStatus.textContent = visibleCount > 1
-		? `Photos ${firstVisiblePhoto}-${lastVisiblePhoto} of ${photoSlides.length}`
-		: `Photo ${firstVisiblePhoto} of ${photoSlides.length}`;
-	previousPhotoButton.disabled = activePhotoIndex === 0;
-	nextPhotoButton.disabled = activePhotoIndex === maxIndex;
-}
-
-function movePhotoSlider(direction) {
-	if (!photoSliderTrack || !photoSlides.length) return;
-	const nextIndex = Math.min(
-		Math.max(0, photoSlides.length - photoSliderVisibleCount()),
-		Math.max(0, activePhotoIndex + direction)
-	);
-	photoSliderTrack.scrollTo({
-		left: photoSlides[nextIndex].offsetLeft,
-		behavior: reducedMotion ? 'instant' : 'smooth'
-	});
-}
-
-previousPhotoButton?.addEventListener('click', () => movePhotoSlider(-1));
-nextPhotoButton?.addEventListener('click', () => movePhotoSlider(1));
-photoSliderTrack?.addEventListener('scroll', updatePhotoSlider, { passive: true });
-window.addEventListener('resize', updatePhotoSlider);
-updatePhotoSlider();
-
 musicButton?.addEventListener('click', () => {
 	if (!audio) return;
 	if (audio.paused) playMusic();
